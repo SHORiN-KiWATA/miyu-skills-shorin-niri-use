@@ -2,11 +2,11 @@
   <a href="README.md">English</a> | 简体中文
 </p>
 
-# 操作 niri 桌面（shorin-niri-use）
+# 操控 shorin-niri 桌面（shorin-niri-use）
 
 > <sub>本文档由 Anthropic 的 Claude Fable 5.2 生成。</sub>
 
-这是 [Miyu](https://github.com/miyu-agent/miyu) 的一个社区技能包，包含一份技能 `niri-agent`。这份技能让 AI 在后台操作 niri 桌面上的图形界面应用（截取窗口、点击、输入、按键、打开应用），不会移动你的光标，也不会改变焦点；能用命令行或 D-Bus 完成的操作，优先使用命令行或 D-Bus。
+这是 [Miyu](https://github.com/miyu-agent/miyu) 的一个社区技能包，包含一份技能 `niri-agent`。这份技能基于多席位原理操作 niri 桌面：AI 有自己的一套指针和键盘，在后台操作图形界面应用（截取窗口、点击、输入、按键、打开应用），不会移动你的光标，也不会改变焦点。它只支持 shorin 的 niri 分支。能用命令行或 D-Bus 完成的操作，优先使用命令行或 D-Bus。
 
 运行以下命令安装：
 

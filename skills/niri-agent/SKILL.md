@@ -2,10 +2,10 @@
 name: niri-agent
 description: "Operate GUI apps on the user's niri desktop (SHORiN-KiWATA's niri fork with the agent seat) in the background through `niri msg agent`: capture a window, click, type, press keys, launch apps, without moving the user's cursor or focus; prefers CLI and D-Bus routes when they can do the job. Use when asked to operate, click, fill in, read or check something in a desktop app, browser or other GUI window on this machine. 操作桌面应用、点按钮、填表、在浏览器里打开网页、看某个窗口的画面时使用。"
 metadata:
-  display_name: Operate the niri desktop
-  summary: Click, type and read GUI apps on shorin-niri in the background
-  display_name_zh: 操作 niri 桌面
-  summary_zh: 在后台点、输入、读 shorin-niri 桌面上的图形界面应用
+  display_name: Control the shorin-niri desktop
+  summary: Operates niri through multiple seats, with its own pointer and keyboard; shorin's niri fork only
+  display_name_zh: 操控 shorin-niri 桌面
+  summary_zh: 基于多席位原理操作 niri 桌面，仅支持 shorin 的 niri 分支
 ---
 
 # 在 niri 桌面上操作图形界面应用

@@ -1,7 +1,7 @@
 [package]
-version = "0.1.1"
-name = { en = "Operate the niri desktop", zh = "操作 niri 桌面" }
-summary = { en = "A skill for clicking, typing and reading GUI apps on the shorin-niri desktop in the background", zh = "一份技能：在后台点、输入、读 shorin-niri 桌面上的图形界面应用" }
+version = "0.1.2"
+name = { en = "Control the shorin-niri desktop", zh = "操控 shorin-niri 桌面" }
+summary = { en = "Operates the niri desktop through multiple seats: the AI clicks, types and reads GUI apps with its own pointer and keyboard, without moving yours. Works only on shorin's niri fork.", zh = "基于多席位原理操作 niri 桌面：AI 用自己的一套指针和键盘在后台点击、输入、读取图形界面应用，不动你的光标和焦点。仅支持 shorin 的 niri 分支。" }
 author = "SHORiN-KiWATA"
 upstream = "https://github.com/SHORiN-KiWATA/miyu-skills-shorin-niri-use"
 icon = "mouse-pointer-click"
