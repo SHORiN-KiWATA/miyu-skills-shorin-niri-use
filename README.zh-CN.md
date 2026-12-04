@@ -34,9 +34,12 @@ miyu pkg install shorin-niri-use
 | `skills/niri-agent/SKILL.md` | 技能正文：先寻找命令行接口，然后选择窗口、定位 → 执行动作 → 查看回执，最后是注意事项和遇到报错时的处理方法 |
 | `skills/niri-agent/agent-ui` | 列出窗口里的控件以及应该点击的位置（AT-SPI），比截图更快、更准确 |
 | `skills/niri-agent/agent-firefox` | 用你当前的登录状态打开一个 Agent 专用的 Firefox |
+| `art/logo.png` | 软件包的图标，就是 niri 的图标 |
 
 技能正文和两个脚本按照 niri 分支里的 `resources/agent/skill/` 改写而来：工具名换成了 Miyu 的工具名（`shell`、`read`、`web_fetch`），脚本按照技能所在的文件夹查找。niri 分支那边修改以后，这里也会跟着修改。
 
 ## 许可证
 
 这个技能包使用 GPL-3.0-or-later 许可证，和 niri 相同。
+
+软件包的图标 `art/logo.png` 是 niri 项目的图标，由 niri 仓库里的 [`docs/wiki/logo/niri-icon.svg`](https://github.com/YaLTeR/niri/blob/main/docs/wiki/logo/niri-icon.svg) 渲染成 512×512 的 PNG，使用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 许可证。

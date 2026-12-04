@@ -34,9 +34,12 @@ The package contains these three files:
 | `skills/niri-agent/SKILL.md` | The skill's text: first look for a command-line interface, then choose a window, locate the target → act → check the reply, and finally the caveats and what to do about errors |
 | `skills/niri-agent/agent-ui` | Lists the controls in a window and where to click (AT-SPI); faster and more accurate than screenshots |
 | `skills/niri-agent/agent-firefox` | Opens a Firefox dedicated to the Agent, with your current login state |
+| `art/logo.png` | The package icon, which is the niri icon |
 
 The skill's text and the two scripts are rewritten from `resources/agent/skill/` in the niri fork: the tool names are replaced with Miyu's tool names (`shell`, `read`, `web_fetch`), and the scripts are looked up relative to the skill's folder. When the niri fork changes, this package changes with it.
 
 ## License
 
 This skills package is licensed under GPL-3.0-or-later, the same as niri.
+
+The package icon `art/logo.png` is the niri project's icon, rendered as a 512×512 PNG from [`docs/wiki/logo/niri-icon.svg`](https://github.com/YaLTeR/niri/blob/main/docs/wiki/logo/niri-icon.svg) in the niri repository, and is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
