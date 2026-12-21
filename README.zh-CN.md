@@ -6,7 +6,7 @@
 
 > <sub>本文档由 Anthropic 的 Claude Fable 5.2 生成。</sub>
 
-这是 [Miyu](https://github.com/miyu-agent/miyu) 的一个社区技能包，包含一份技能 `niri-agent`。这份技能基于多席位原理操作 niri 桌面：AI 有自己的一套指针和键盘，在后台操作图形界面应用（截取窗口、点击、输入、按键、打开应用），不会移动你的光标，也不会改变焦点。它只支持 shorin 的 niri 分支。能用命令行或 D-Bus 完成的操作，优先使用命令行或 D-Bus。
+这是 [Miyu](https://github.com/miyu-agent/miyu) 的一个社区技能包，包含一份技能 `niri-agent`。这份技能基于多席位原理操作 niri 桌面：AI 有自己的一套指针和键盘，在后台操作图形界面应用和游戏（截取窗口、点击、拖动、输入、按键、转动视角、打开应用），不会移动你的光标，也不会改变焦点。用 Wine 和 Proton 运行的游戏等 X11 应用也可以操作。它只支持 shorin 的 niri 分支。能用命令行或 D-Bus 完成的操作，优先使用命令行或 D-Bus。
 
 运行以下命令安装：
 
@@ -16,11 +16,17 @@ miyu pkg install shorin-niri-use
 
 安装以后，AI 平时只看到技能的名字和一句说明，需要操作桌面时才会自己读取技能正文；你也可以在输入框里写 `$niri-agent`，点名让 AI 使用这份技能。
 
+## 让 AI 使用你的鼠标和键盘
+
+有些窗口不能在后台操作，例如你已经打开的 Chromium、VS Code，或者你正在运行的游戏。如果你希望 AI 直接操作这样的窗口，可以对 AI 说「用我的鼠标和键盘操作」。此时 AI 会移动你的光标、切换你的焦点；你一动鼠标或键盘，AI 的操作就会立刻停止。
+
+> 不要让 AI 操作带有反作弊的联机游戏，因为反作弊可能会把它当成外挂。
+
 ## 依赖
 
 使用这份技能需要满足以下条件：
 
-- **[SHORiN-KiWATA/niri](https://github.com/SHORiN-KiWATA/niri)**：`niri msg agent`（代理座位 agent seat，也就是第二套指针和键盘）是这个分支添加的功能。官方的 niri 没有这个功能，所以安装官方的 niri 也无法使用这份技能。
+- **[SHORiN-KiWATA/niri](https://github.com/SHORiN-KiWATA/niri)**：`niri msg agent`（代理座位 agent seat，也就是第二套指针和键盘）是这个分支添加的功能。官方的 niri 没有这个功能，所以安装官方的 niri 也无法使用这份技能。操作 X11 应用和使用你的鼠标键盘需要较新的版本，如果 AI 提示版本太旧，更新 niri 即可。
 - `agent-firefox` 同步网站数据（`storage/`）时需要 `rsync`。
 - `agent-ui`（读取窗口的无障碍树）需要 PyGObject 和 AT-SPI：运行 `python3 -c "import gi; gi.require_version('Atspi', '2.0')"`，如果不报错，就说明已经满足条件。
 - Miyu 核心需要从桌面会话里启动，这样核心才能拿到 niri 的套接字和会话的 D-Bus。
