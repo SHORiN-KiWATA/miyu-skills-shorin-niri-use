@@ -26,23 +26,25 @@ miyu pkg install shorin-niri-use
 
 使用这份技能需要满足以下条件：
 
-- **[SHORiN-KiWATA/niri](https://github.com/SHORiN-KiWATA/niri)**：`niri msg agent`（代理座位 agent seat，也就是第二套指针和键盘）是这个分支添加的功能。官方的 niri 没有这个功能，所以安装官方的 niri 也无法使用这份技能。操作 X11 应用和使用你的鼠标键盘需要较新的版本，如果 AI 提示版本太旧，更新 niri 即可。
-- `agent-firefox` 同步网站数据（`storage/`）时需要 `rsync`。
-- `agent-ui`（读取窗口的无障碍树）需要 PyGObject 和 AT-SPI：运行 `python3 -c "import gi; gi.require_version('Atspi', '2.0')"`，如果不报错，就说明已经满足条件。
+- **[SHORiN-KiWATA/niri](https://github.com/SHORiN-KiWATA/niri)**：`niri msg agent`（代理座位 agent seat，也就是第二套指针和键盘）是这个分支添加的功能。官方的 niri 没有这个功能，所以安装官方的 niri 也无法使用这份技能。这份技能需要带有 `niri msg agent guide` 命令的版本，如果 AI 提示版本太旧，更新 niri 即可。
+- 读取窗口里的控件、打开带有你登录状态的 Firefox，都需要 Python 3.11 或更新的版本；打开 Firefox 还需要 `rsync`。
+- 读取窗口里的控件还需要 PyGObject 和 AT-SPI：运行 `python3 -c "import gi; gi.require_version('Atspi', '2.0')"`，如果不报错，就说明已经满足条件。
 - Miyu 核心需要从桌面会话里启动，这样核心才能拿到 niri 的套接字和会话的 D-Bus。
 
 ## 包里有什么
 
-这个技能包里有以下三个文件：
+这个技能包里有以下两个文件：
 
 | 文件 | 内容 |
 |---|---|
-| `skills/niri-agent/SKILL.md` | 技能正文：先寻找命令行接口，然后选择窗口、定位 → 执行动作 → 查看回执，最后是注意事项和遇到报错时的处理方法 |
-| `skills/niri-agent/agent-ui` | 列出窗口里的控件以及应该点击的位置（AT-SPI），比截图更快、更准确 |
-| `skills/niri-agent/agent-firefox` | 用你当前的登录状态打开一个 Agent 专用的 Firefox |
+| `skills/niri-agent/SKILL.md` | 技能正文：让 AI 先运行 `niri msg agent guide` 学会用法，再加上几条规矩，例如使用你的鼠标和键盘之前先问你 |
 | `art/logo.png` | 软件包的图标，就是 niri 的图标 |
 
-技能正文和两个脚本按照 niri 分支里的 `resources/agent/skill/` 改写而来：工具名换成了 Miyu 的工具名（`shell`、`read`、`web_fetch`），脚本按照技能所在的文件夹查找。niri 分支那边修改以后，这里也会跟着修改。
+完整的操作说明和两个辅助命令（`niri msg agent ui`、`niri msg agent firefox`）都在 niri 里，所以 AI 读到的说明总是和你安装的 niri 版本一致。如果想看这份说明，运行：
+
+```sh
+niri msg agent guide
+```
 
 ## 许可证
 

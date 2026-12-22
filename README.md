@@ -26,23 +26,25 @@ Some windows cannot be operated in the background, for example a Chromium or VS 
 
 To use the skill, you need the following:
 
-- **[SHORiN-KiWATA/niri](https://github.com/SHORiN-KiWATA/niri)**: `niri msg agent` (the agent seat, a second pointer and keyboard) is a feature added by this fork. Official niri does not have it, so the skill cannot be used with official niri. Operating X11 applications and using your mouse and keyboard need a recent version; if the AI says that the version is too old, update niri.
-- `agent-firefox` needs `rsync` to sync website data (`storage/`).
-- `agent-ui` (which reads a window's accessibility tree) needs PyGObject and AT-SPI: run `python3 -c "import gi; gi.require_version('Atspi', '2.0')"`, and if it reports no error, the requirement is met.
+- **[SHORiN-KiWATA/niri](https://github.com/SHORiN-KiWATA/niri)**: `niri msg agent` (the agent seat, a second pointer and keyboard) is a feature added by this fork. Official niri does not have it, so the skill cannot be used with official niri. The skill needs a version that has the `niri msg agent guide` command; if the AI says that the version is too old, update niri.
+- Reading the controls in a window and opening a Firefox with your login state both need Python 3.11 or newer; opening Firefox also needs `rsync`.
+- Reading the controls in a window also needs PyGObject and AT-SPI: run `python3 -c "import gi; gi.require_version('Atspi', '2.0')"`, and if it reports no error, the requirement is met.
 - The Miyu core must be started from within the desktop session, so that the core can reach niri's socket and the session's D-Bus.
 
 ## What is in the package
 
-The package contains these three files:
+The package contains these two files:
 
 | File | Contents |
 |---|---|
-| `skills/niri-agent/SKILL.md` | The skill's text: first look for a command-line interface, then choose a window, locate the target → act → check the reply, and finally the caveats and what to do about errors |
-| `skills/niri-agent/agent-ui` | Lists the controls in a window and where to click (AT-SPI); faster and more accurate than screenshots |
-| `skills/niri-agent/agent-firefox` | Opens a Firefox dedicated to the Agent, with your current login state |
+| `skills/niri-agent/SKILL.md` | The skill's text: it tells the AI to run `niri msg agent guide` first to learn the commands, and adds a few rules, such as asking you before it uses your mouse and keyboard |
 | `art/logo.png` | The package icon, which is the niri icon |
 
-The skill's text and the two scripts are rewritten from `resources/agent/skill/` in the niri fork: the tool names are replaced with Miyu's tool names (`shell`, `read`, `web_fetch`), and the scripts are looked up relative to the skill's folder. When the niri fork changes, this package changes with it.
+The full instructions and two helper commands (`niri msg agent ui` and `niri msg agent firefox`) are part of niri, so the instructions that the AI reads always match the niri version you have installed. If you want to read them, run:
+
+```sh
+niri msg agent guide
+```
 
 ## License
 
