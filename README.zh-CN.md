@@ -4,6 +4,13 @@
 
 # 操控 shorin-niri 桌面（shorin-niri-use）
 
+> **这个软件包已经由 [computer-use](https://github.com/miyu-agent/miyu-computer-use) 接替**，不再收录在 Miyu 的软件源里。新的软件包在 shorin 的 niri 分支上同样使用 `niri msg agent`，并且支持 Windows、macOS 和其他 Linux 桌面。已经安装的旧包可以继续使用，但不会再更新。换成新的软件包：
+>
+> ```sh
+> miyu pkg remove shorin-niri-use
+> miyu pkg install computer-use
+> ```
+
 > <sub>本文档由 Anthropic 的 Claude Fable 5.2 生成。</sub>
 
 这是 [Miyu](https://github.com/miyu-agent/miyu) 的一个社区技能包，包含一份技能 `niri-agent`。这份技能基于多席位原理操作 niri 桌面：AI 有自己的一套指针和键盘，在后台操作图形界面应用和游戏（截取窗口、点击、拖动、输入、按键、转动视角、打开应用），不会移动你的光标，也不会改变焦点。用 Wine 和 Proton 运行的游戏等 X11 应用也可以操作。它只支持 shorin 的 niri 分支。能用命令行或 D-Bus 完成的操作，优先使用命令行或 D-Bus。
